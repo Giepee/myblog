@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/Z. BACK-END/Blog project/public/styles/main.css">
+    <title>Blog</title>
+</head>
+<body>
+<%- include("partials/header.ejs") %>
+
+<% if (locals.title && locals.article) { %>
+  <h1><%= title %></h1> <br> <br>
+  <p><%= article %></p>
+  <br> <br> 
+  <a href="/">Go to Homepage</a>
+  <a href="/create">Edit</a>
+
+<% } else { %>
+  
+  <div class="contain">
+    <div>
+    <h1>New Blog Post Entry</h1>
+    <p>Kindly create your blog post below.📝</p>
+    <hr />
+    </div>
+    <form action="/submit" method="post">
+  
+        <label for="title">Title:</label> <br>
+        <input type="text" name="title" id="title" required/> <br><br>
+        <label for="article">Body:</label> <br>
+        <textarea name="article" id="message" rows="10" cols="50" ></textarea> <br> <br>
+        <input type="submit" value="Submit">
+    </form>
+  </div>
+<% } %>
+
+    
+
+    
+<%- include("partials/footer.ejs") %>    
+</body>
+</html>
